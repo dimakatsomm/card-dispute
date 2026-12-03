@@ -73,7 +73,7 @@ jobs:
           fi
 
       # Version is read from the root packageManager field.
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: steps.pkg.outputs.found == 'true'
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -133,7 +133,7 @@ jobs:
 
       - name: SBOM (SPDX)
         if: steps.pkg.outputs.found == 'true' && steps.pkg.outputs.has_docker == 'true'
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: ${{ inputs.image-name }}:ci
           format: spdx-json
